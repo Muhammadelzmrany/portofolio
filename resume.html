@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Khaled El-Zamrany | Professional CV</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* CV Page Styles - Clean Dark-Theme UI with High-Contrast Print styles */
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg-screen: #090d16;
+      --bg-paper: #ffffff;
+      --text-dark: #1f2937;
+      --text-light: #4b5563;
+      --text-muted: #9ca3af;
+      --accent: #4f46e5;
+      --accent-light: #e0e7ff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-screen);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Actions Bar */
+    .actions-bar {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-print:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+    }
+
+    /* Paper/Resume Container */
+    .resume-container {
+      background-color: var(--bg-paper);
+      width: 100%;
+      max-width: 800px;
+      min-height: 1130px; /* A4 Ratio */
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border-radius: 12px;
+      padding: 45px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* Header styling */
+    .resume-header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .header-info h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .header-info h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+
+    .contact-item i {
+      color: var(--accent);
+    }
+
+    /* Summary section */
+    .resume-section {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
+    }
+
+    .section-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-right: 1px solid var(--border);
+      padding-right: 15px;
+    }
+
+    .section-content {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* List items & Experience elements */
+    .exp-item {
+      margin-bottom: 20px;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .exp-org {
+      font-style: italic;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .exp-details {
+      list-style-type: square;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: var(--text-light);
+    }
+
+    .exp-details li {
+      margin-bottom: 4px;
+    }
+
+    /* Skills Grid inside Resume */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .skill-cat {
+      margin-bottom: 12px;
+    }
+
+    .skill-cat-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .skill-tags {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    /* Projects Resume section */
+    .proj-item {
+      margin-bottom: 18px;
+    }
+
+    .proj-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .proj-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .proj-desc {
+      font-size: 0.88rem;
+      color: var(--text-light);
+    }
+
+    /* Print styling rules */
+    @media print {
+      body {
+        background-color: #fff;
+        padding: 0;
+        color: #000;
+      }
+
+      .actions-bar {
+        display: none;
+      }
+
+      .resume-container {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+        min-height: 100%;
+      }
+
+      /* Keep page breaks clean */
+      .resume-section {
+        page-break-inside: avoid;
+      }
+      
+      .exp-item {
+        page-break-inside: avoid;
+      }
+      
+      .proj-item {
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Mobile adjustments for viewer */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 10px;
+      }
+
+      .resume-container {
+        padding: 24px 16px;
+      }
+
+      .resume-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .header-contact {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .resume-section {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .section-label {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 4px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Actions Toolbar -->
+  <div class="actions-bar">
+    <a href="index.html" class="btn btn-back">
+      <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+      <span>Back to Portfolio</span>
+    </a>
+    <button onclick="window.print()" class="btn btn-print">
+      <i data-lucide="printer" style="width: 16px; height: 16px;"></i>
+      <span>Print / Save PDF</span>
+    </button>
+  </div>
+
+  <!-- Main CV Sheet -->
+  <div class="resume-container">
+    
+    <!-- CV Header -->
+    <header class="resume-header">
+      <div class="header-info">
+        <h1>Mohamed Khaled El-Zamrany</h1>
+        <h2>Computer Science Student & Developer</h2>
+      </div>
+      <div class="header-contact">
+        <div class="contact-item">
+          <span>mohamedelzmrany3545@gmail.com</span>
+          <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
+        </div>
+        <div class="contact-item">
+          <span>01024367593</span>
+          <i data-lucide="phone" style="width: 14px; height: 14px;"></i>
+        </div>
+        <div class="contact-item">
+          <span>Alexandria, Egypt</span>
+          <i data-lucide="map-pin" style="width: 14px; height: 14px;"></i>
+        </div>
+        <div class="contact-item">
+          <a href="https://linkedin.com/in/muhammad-khaled1" target="_blank" style="color: inherit; text-decoration: none;">linkedin.com/in/muhammad-khaled1</a>
+          <i data-lucide="linkedin" style="width: 14px; height: 14px;"></i>
+        </div>
+        <div class="contact-item">
+          <a href="https://github.com/MuhammadElzmrany" target="_blank" style="color: inherit; text-decoration: none;">github.com/MuhammadElzmrany</a>
+          <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Professional Summary -->
+    <section class="resume-section">
+      <div class="section-label">Summary</div>
+      <div class="section-content">
+        Computer Science student at Alexandria University specializing in Data Science and Artificial Intelligence. Proactive developer with hands-on experience in machine learning, deep learning, computer vision, data visualization, web development, and networking. Accomplished publisher of 6+ public GitHub projects using Streamlit, PyTorch, scikit-learn, OpenCV, PHP, MySQL, and JavaScript.
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="resume-section">
+      <div class="section-label">Education</div>
+      <div class="section-content">
+        <div class="exp-item">
+          <div class="exp-header">
+            <span>B.Sc. in Computer Science</span>
+            <span>Expected: 2027</span>
+          </div>
+          <div class="exp-org">Alexandria University, Egypt</div>
+          <ul class="exp-details">
+            <li>Specialization Track: Data Science and Artificial Intelligence Program.</li>
+            <li>Key studies: Neural networks, statistical analysis, computer vision, machine learning models, database normalization, and web development infrastructure.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="resume-section">
+      <div class="section-label">Experience</div>
+      <div class="section-content">
+        
+        <div class="exp-item">
+          <div class="exp-header">
+            <span>Summer Intern (Deep Learning for Data Science)</span>
+            <span>Summer 2025</span>
+          </div>
+          <div class="exp-org">National Telecommunication Institute (NTI)</div>
+          <ul class="exp-details">
+            <li>Designed, built, and evaluated custom neural network architectures.</li>
+            <li>Engaged in model training, hyperparameter evaluation, optimization strategies, performance assessment, and data preprocessing using modern Python ML frameworks.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span>Summer Intern (IT and Control Systems)</span>
+            <span>Summer 2024</span>
+          </div>
+          <div class="exp-org">Electricity Company (Moharram Bek Branch)</div>
+          <ul class="exp-details">
+            <li>Completed field training focusing on secure enterprise technical infrastructure.</li>
+            <li>Analyzed database system operations, infrastructure monitoring patterns, operational data structures, routing setups, and general IT hardware troubleshooting workflows.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="resume-section">
+      <div class="section-label">Skills</div>
+      <div class="section-content">
+        <div class="skills-grid">
+          
+          <div class="skill-cat">
+            <div class="skill-cat-title">Programming Languages</div>
+            <div class="skill-tags">Python, SQL (MySQL), Java, PHP, JavaScript, HTML, CSS</div>
+          </div>
+          
+          <div class="skill-cat">
+            <div class="skill-cat-title">AI & Data Science</div>
+            <div class="skill-tags">Machine Learning, Deep Learning, Neural Networks, Computer Vision, Classification, Image Segmentation, Data Visualization</div>
+          </div>
+          
+          <div class="skill-cat">
+            <div class="skill-cat-title">Libraries & Frameworks</div>
+            <div class="skill-tags">NumPy, pandas, Matplotlib, scikit-learn, PyTorch, TensorFlow, OpenCV, Streamlit</div>
+          </div>
+          
+          <div class="skill-cat">
+            <div class="skill-cat-title">Databases & Tools</div>
+            <div class="skill-tags">MySQL, Git, GitHub, Jupyter Notebook, XAMPP, Wireshark</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="resume-section">
+      <div class="section-label">Projects</div>
+      <div class="section-content">
+        
+        <div class="proj-item">
+          <div class="proj-title">Bank Marketing Term Deposit Prediction</div>
+          <div class="proj-tech">Python, Streamlit, scikit-learn, SVM, pandas, NumPy</div>
+          <div class="proj-desc">End-to-end interactive ML application to predict client subscriptions. Implements data cleanup, class imbalance mitigations, PCA feature reduction, and support vector machines classification.</div>
+        </div>
+
+        <div class="proj-item">
+          <div class="proj-title">Brain Tumor MRI Classification</div>
+          <div class="proj-tech">Python, PyTorch, Streamlit, Image Processing</div>
+          <div class="proj-desc">Convolutional Neural Network (CNN) application supporting MRI image uploads, returning prediction classes, confidence scores, and probability visual metrics.</div>
+        </div>
+
+        <div class="proj-item">
+          <div class="proj-title">Car Rental Management System</div>
+          <div class="proj-tech">PHP, MySQL, HTML, CSS, JavaScript, XAMPP</div>
+          <div class="proj-desc">Full-stack reservation portal covering user registration, inventory management, secure payments, invoice generation, and admin dashboards.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Certifications & Achievements -->
+    <section class="resume-section" style="margin-bottom: 0;">
+      <div class="section-label">Certificates</div>
+      <div class="section-content">
+        <div class="proj-item">
+          <div class="proj-title">Data Science Specialization — Coursera (2024)</div>
+        </div>
+        <div class="proj-item">
+          <div class="proj-title">Open-Source Contributor</div>
+          <div class="proj-desc">Published 6+ GitHub projects across machine learning, computer vision, data visualization, web systems, and networking.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
