@@ -28,6 +28,9 @@
 </head>
 <body>
 
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
   <!-- Background Decorative Glowing Shapes -->
   <div class="bg-glow-container">
     <div class="bg-glow-1"></div>
@@ -56,7 +59,7 @@
         <li><a href="#projects" class="nav-item">Projects</a></li>
         <li><a href="#contact" class="nav-item">Contact</a></li>
         <li>
-          <a href="resume.html" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" id="nav-cv-btn">
+          <a href="Mohamed_Khaled%20(2).pdf" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" id="nav-cv-btn">
             <i data-lucide="download" style="width: 14px; height: 14px;"></i> CV
           </a>
         </li>
@@ -66,31 +69,38 @@
 
   <!-- Hero Section -->
   <section id="hero">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
-        <span>Available for Internships & Projects</span>
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Hi, I'm Mohamed Khaled — <br>
+          <span class="gradient-text" id="typewriter">AI & Data Science Developer</span>
+        </h1>
+        <p class="hero-subtitle">
+          Computer Science student specializing in Data Science and Artificial Intelligence, with hands-on experience in machine learning, deep learning, computer vision, data visualization, web development, and networking.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary" id="hero-projects-btn">
+            <span>View Projects</span>
+            <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+          </a>
+          <a href="#contact" class="btn btn-secondary" id="hero-contact-btn">
+            <span>Contact Me</span>
+            <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+          </a>
+          <a href="https://github.com/MuhammadElzmrany" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="hero-github-btn">
+            <i data-lucide="github" style="width: 18px; height: 18px;"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
       </div>
-      <h1 class="hero-title">
-        Hi, I'm Mohamed Khaled — <br>
-        <span class="gradient-text" id="typewriter">AI & Data Science Developer</span>
-      </h1>
-      <p class="hero-subtitle">
-        Computer Science student specializing in Data Science and Artificial Intelligence, with hands-on experience in machine learning, deep learning, computer vision, data visualization, web development, and networking.
-      </p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary" id="hero-projects-btn">
-          <span>View Projects</span>
-          <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
-        </a>
-        <a href="#contact" class="btn btn-secondary" id="hero-contact-btn">
-          <span>Contact Me</span>
-          <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
-        </a>
-        <a href="https://github.com/MuhammadElzmrany" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="hero-github-btn">
-          <i data-lucide="github" style="width: 18px; height: 18px;"></i>
-          <span>GitHub</span>
-        </a>
+      
+      <div class="hero-visual">
+        <div class="profile-container">
+          <div class="profile-inner">
+            <img src="profile.jpg" alt="Mohamed Khaled El-Zamrany" class="profile-img">
+            <div class="profile-badge">AI / ML / Data Science</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -119,7 +129,7 @@
           </div>
         </div>
         <div style="margin-top: 30px;">
-          <a href="resume.html" target="_blank" class="btn btn-primary" id="about-cv-btn">
+          <a href="Mohamed_Khaled%20(2).pdf" target="_blank" class="btn btn-primary" id="about-cv-btn">
             <i data-lucide="file-text" style="width: 18px; height: 18px;"></i>
             <span>View Full Resume / CV</span>
           </a>
@@ -711,6 +721,11 @@
       </p>
     </div>
   </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="back-to-top-btn" aria-label="Back to top">
+    <i data-lucide="arrow-up" style="width: 20px; height: 20px;"></i>
+  </button>
 
   <!-- Floating Toast Notifications -->
   <div class="toast" id="submit-toast">
