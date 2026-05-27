@@ -257,7 +257,7 @@ header.scrolled {
 }
 
 .logo {
-  font-size: 1.4rem;
+  font-size: 1.18rem;
   font-weight: 800;
   text-decoration: none;
   background: var(--accent-gradient);
@@ -266,7 +266,8 @@ header.scrolled {
   display: flex;
   align-items: center;
   gap: 8px;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .logo-dot {
@@ -349,10 +350,12 @@ header.scrolled {
   gap: 50px;
   align-items: center;
   width: 100%;
+  min-width: 0;
 }
 
 .hero-content {
   max-width: 100%;
+  min-width: 0;
   animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -402,6 +405,7 @@ header.scrolled {
   line-height: 1.15;
   letter-spacing: -0.03em;
   margin-bottom: 24px;
+  overflow-wrap: anywhere;
 }
 
 .hero-title span.gradient-text {
@@ -416,6 +420,8 @@ header.scrolled {
   margin-bottom: 40px;
   line-height: 1.7;
   font-weight: 400;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .hero-buttons {
@@ -1333,8 +1339,34 @@ footer {
 }
 
 @media (max-width: 480px) {
+  .logo {
+    font-size: 0.96rem;
+  }
+
+  .hero-name-intro,
+  .hero-name-last {
+    display: block;
+  }
+
   .hero-title {
     font-size: 2rem;
+    letter-spacing: 0;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .profile-container {
+    width: min(300px, 76vw);
+    height: auto;
+    aspect-ratio: 1;
   }
   
   .hero-buttons {
