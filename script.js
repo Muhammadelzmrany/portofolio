@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenuBtn.addEventListener('click', () => {
       mobileMenuBtn.classList.toggle('active');
       navMenu.classList.toggle('active');
+      mobileMenuBtn.setAttribute('aria-expanded', navMenu.classList.contains('active') ? 'true' : 'false');
     });
 
     // Close menu when a link is clicked
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
       link.addEventListener('click', () => {
         mobileMenuBtn.classList.remove('active');
         navMenu.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
       });
     });
   }
@@ -105,27 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     type();
   }
 
-  // 4. Skills Bar Animation on Scroll
-  const skillsSection = document.getElementById('skills');
-  const progressBars = document.querySelectorAll('.skill-bar-fill');
-
-  const skillsObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        progressBars.forEach(bar => {
-          const percent = bar.getAttribute('data-percent');
-          bar.style.width = percent;
-        });
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2 });
-
-  if (skillsSection) {
-    skillsObserver.observe(skillsSection);
-  }
-
-  // 5. Scroll Reveal Effect for Sections
+  // 4. Scroll Reveal Effect for Sections
   const fadeSections = document.querySelectorAll('.fade-in-section');
   
   const revealObserver = new IntersectionObserver((entries) => {
@@ -140,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObserver.observe(section);
   });
 
-  // 6. Project Card Hover Glow Coordinates
+  // 5. Project Card Hover Glow Coordinates
   const projectCards = document.querySelectorAll('.project-card');
   projectCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
@@ -152,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Projects Category Filter
+  // 6. Projects Category Filter
   const filterButtons = document.querySelectorAll('.filter-btn');
   const projectItems = document.querySelectorAll('.project-card');
 
@@ -185,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 8. Contact Form Handling with Toast
+  // 7. Contact Form Handling with Toast
   const contactForm = document.getElementById('portfolio-contact-form');
   const toast = document.getElementById('submit-toast');
 
@@ -193,29 +175,32 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Retrieve form values
-      const name = document.getElementById('contact-name').value;
-      const email = document.getElementById('contact-email').value;
-      const message = document.getElementById('contact-message').value;
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      const recipient = contactForm.dataset.recipient || 'mohamedelzmrany3545@gmail.com';
 
       // Validate simple inputs
-      if (name.trim() === '' || email.trim() === '' || message.trim() === '') {
+      if (name === '' || email === '' || message === '') {
         showToast('Please fill out all fields.', 'error');
         return;
       }
 
-      // Simulate form submission
       const submitBtn = document.getElementById('form-submit-btn');
       const originalContent = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<span>Sending...</span><i class="lucide-loader" data-lucide="loader" style="animation: spin 1s linear infinite;"></i>';
+      const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+
+      submitBtn.innerHTML = '<span>Opening email...</span><i data-lucide="mail-check" style="width: 16px; height: 16px;"></i>';
       if (typeof lucide !== 'undefined') lucide.createIcons();
 
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
       setTimeout(() => {
-        showToast(`Thank you, ${name}! Your message was simulated successfully.`);
-        contactForm.reset();
+        showToast(`Thanks, ${name}. Your email draft is ready to send.`);
         submitBtn.innerHTML = originalContent;
         if (typeof lucide !== 'undefined') lucide.createIcons();
-      }, 1200);
+      }, 700);
     });
   }
 
@@ -249,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4000);
   }
 
-  // 9. Scroll Progress Bar
+  // 8. Scroll Progress Bar
   const progressBar = document.getElementById('scroll-progress');
   window.addEventListener('scroll', () => {
     const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
@@ -262,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 10. Back to Top Button
+  // 9. Back to Top Button
   const backToTopBtn = document.getElementById('back-to-top-btn');
   if (backToTopBtn) {
     window.addEventListener('scroll', () => {
