@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. Typewriter Effect
   const words = [
     "AI & Data Science Developer",
-    "Computer Science Student",
+    "Computer Science Graduate",
     "Machine Learning Specialist",
     "Full-Stack Web Enthusiast"
   ];
